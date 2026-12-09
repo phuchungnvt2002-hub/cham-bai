@@ -49,8 +49,8 @@ input[type=text],input[type=number],select,textarea{font-size:16px;border:1px so
 .tabs button[aria-selected=true]{color:var(--vio)}
 :root[data-theme=dark] .tabs button[aria-selected=true]{color:#b9b1ff}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tabs button[aria-selected=true]{color:#b9b1ff}}
-.tabs .bd{position:absolute;top:6px;left:calc(50% + 6px);background:var(--red);color:#fff;border-radius:999px;font-size:11px;min-width:18px;height:18px;line-height:18px;padding:0 5px}
-@media(min-width:900px){.app{grid-template-rows:auto auto minmax(0,1fr)}.tabs{grid-row:2;border-top:0;border-bottom:1px solid var(--line);padding:0 max(4vw,16px);grid-template-columns:repeat(4,max-content);gap:8px}.tabs button{grid-auto-flow:column;gap:8px;font-size:15px;min-height:52px;padding:0 14px}.tabs button[aria-selected=true]{box-shadow:inset 0 -3px 0 currentColor}.tabs .bd{position:static}}
+.tabs .tbd{position:absolute;top:6px;left:calc(50% + 6px);background:var(--red);color:#fff;border-radius:999px;font-size:11px;min-width:18px;height:18px;line-height:18px;padding:0 5px}
+@media(min-width:900px){.app{grid-template-rows:auto auto minmax(0,1fr)}.tabs{grid-row:2;border-top:0;border-bottom:1px solid var(--line);padding:0 max(4vw,16px);grid-template-columns:repeat(4,max-content);gap:8px}.tabs button{grid-auto-flow:column;gap:8px;font-size:15px;min-height:52px;padding:0 14px}.tabs button[aria-selected=true]{box-shadow:inset 0 -3px 0 currentColor}.tabs .tbd{position:static}}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px}
 .stack{display:grid;gap:14px}
 .lbl{font-size:13px;color:var(--mute);font-weight:600}
@@ -132,7 +132,7 @@ input[type=text],input[type=number],select,textarea{font-size:16px;border:1px so
 </main>
 <nav class="tabs" role="tablist" aria-label="Các mục">
   <button role="tab" data-tab="scan" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Quét</button>
-  <button role="tab" data-tab="album" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg>Album<span class="bd hide" id="needBd"></span></button>
+  <button role="tab" data-tab="album" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg>Album<span class="tbd hide" id="needBd"></span></button>
   <button role="tab" data-tab="board" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 10h16M10 5v14"/></svg>Bảng điểm</button>
   <button role="tab" data-tab="key" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="3.5"/><path d="M11.5 12H20M17 12v3M20 12v2"/></svg>Đáp án</button>
 </nav>
@@ -319,11 +319,11 @@ function drawHome(){const real=S.hs.filter(h=>!h.demo),run=S.hs.filter(h=>h.stat
  :`<button class="big-scan" id="startScan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Quét bài trực tiếp</button><p class="mute" style="margin:-4px 0 0;font-size:14px;text-align:center">Bấm “Cho phép” nếu được hỏi quyền camera, rồi giơ máy lên từng tờ bài: app tự lưu, kêu “tít”.</p>`}
  <div class="row" style="display:flex;gap:10px;flex-wrap:wrap"><label style="flex:1;position:relative;overflow:hidden"><input type="file" class="camhome" accept="image/*" capture="environment" style="position:absolute;inset:0;opacity:0;width:100%;height:100%;font-size:0;z-index:2" aria-label="Chụp từng tấm"><span class="mute" style="display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--line);border-radius:12px;font-weight:600;font-size:14px;cursor:pointer;background:var(--paper)">Chụp từng tấm</span></label><label style="flex:1"><input id="files" type="file" accept="image/*,application/pdf" multiple class="vh"><span class="mute" style="display:flex;align-items:center;justify-content:center;min-height:48px;border:1px dashed var(--line);border-radius:12px;font-weight:600;font-size:14px;cursor:pointer">Thêm ảnh/PDF có sẵn</span></label>${hasAI()&&S.hs.some(h=>!h.kq&&h.pages.length&&h.status!=='chocham'&&h.status!=='dang')?'<button id="gradeAll" class="pri" style="flex:1">Chấm các bài chưa chấm</button>':''}${run?'<button id="stop" style="flex:1">Dừng chấm</button>':''}</div>
  ${(()=>{const n=S.hs.filter(h=>!h.demo&&!h.kq&&h.pages.length).length;return !hasAI()&&n?`<button id="bundle" class="pri" style="min-height:56px">Gửi ${n} bài sang app Claude để chấm</button>`:''})()}
- ${inClaude()?'':`<p class="note">Đang mở bằng Safari: quét trực tiếp chạy được. Để chấm: dán khoá API ở tab Đáp án, hoặc quét xong bấm “Gửi … bài sang app Claude để chấm”, lưu tệp vào Tệp, rồi trong app Claude bấm “Thêm ảnh/PDF có sẵn” và chọn tệp Goi-quet.</p>`}
+ ${inClaude()?'':`<p class="note">Đang mở bằng Safari: quét trực tiếp chạy được. Để quét xong là có điểm ngay, miễn phí: dán khoá Gemini ở tab Đáp án (làm một lần). Hoặc quét xong bấm “Gửi … bài sang app Claude để chấm”, lưu tệp vào Tệp, rồi trong app Claude bấm “Thêm ảnh/PDF có sẵn” và chọn tệp Goi-quet.</p>`}
  <p id="aiNote" class="note ${aiMsg?'':'hide'}">${esc(aiMsg)}</p><p id="homeMsg" class="mute" style="font-size:14px;margin:0"></p>
  <h2 style="font-size:18px;margin-top:6px">Bài gần đây</h2>
  <div class="lst">${S.hs.slice().reverse().slice(0,8).map(itemRow).join('')||'<p class="mute">Chưa có bài.</p>'}</div>
- ${S.hs.some(h=>h.demo)?'<p class="mute" style="font-size:13px">Bài mẫu để xem thử, sẽ tự biến mất khi thầy quét bài đầu tiên.</p>':''}<p class="mute" style="font-size:12px;text-align:center">Bản 10/12 · 01:10 (chạy được cả trong Claude và Safari)</p>`;}
+ ${S.hs.some(h=>h.demo)?'<p class="mute" style="font-size:13px">Bài mẫu để xem thử, sẽ tự biến mất khi thầy quét bài đầu tiên.</p>':''}<p class="mute" style="font-size:12px;text-align:center">Bản 10/12 · 01:25 (Safari chấm miễn phí bằng Gemini)</p>`;}
 $('#view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.id==='startScan'||b.id==='retryLive')startLive();else if(b.id==='toNeed'){albumF='need';show('album')}else if(b.dataset.open)openDet(b.dataset.open);
  else if(b.id==='gradeAll')gradeQueue(S.hs.filter(h=>!h.kq&&h.pages.length));else if(b.id==='stop')ctl?.abort();
@@ -388,7 +388,12 @@ function drawKey(){const s=setById(S.setId);const el=$('#v-key');el.dataset.buil
   <div><span class="lbl">Đúng/Sai, mỗi ý ${fmt(num(s.ds.diem))} điểm (gõ D thay Đ được)</span><div class="dsk" style="margin-top:4px">${[0,1,2,3].map(i=>`<label>Câu ${i+1}<input type="text" id="kDs${i}" class="key" maxlength="4" value="${esc(s.ds.keys[i]||'')}" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ĐSĐS"></label>`).join('')}</div></div>
   <label class="lbl" style="display:grid;gap:4px">Tự luận thầy chấm tay, tối đa<input type="number" id="kTl" step="0.25" value="${esc(s.tlMax)}"></label>
   <p style="margin:0;font-weight:700" id="kSum"></p></div>
- ${inClaude()?'':`<div class="card stack"><h2 style="font-size:20px">Chấm khi mở bằng Safari</h2><p class="mute" style="margin:0;font-size:14px">Ngoài Claude, app cần khoá API Anthropic của thầy để AI đọc bài (tạo ở console.anthropic.com, trả phí theo lượt). Khoá chỉ lưu trên máy này. Không có khoá thì dùng nút “Gửi sang app Claude để chấm”.</p><label class="lbl" style="display:grid;gap:4px">Khoá API<input type="password" id="kKey" autocomplete="off" value="${esc(S.opt.apiKey||'')}" placeholder="sk-ant-…"></label></div>`}
+ ${inClaude()?'':`<div class="card stack"><h2 style="font-size:20px">Chấm miễn phí khi mở bằng Safari</h2>
+  <ol style="margin:0;padding-left:20px;font-size:15px;display:grid;gap:4px"><li>Mở <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>, đăng nhập bằng tài khoản Google.</li><li>Bấm <b>Create API key</b> (miễn phí, không cần thẻ), bấm sao chép.</li><li>Dán vào ô dưới rồi bấm <b>Kiểm tra khoá</b>.</li></ol>
+  <label class="lbl" style="display:grid;gap:4px">Khoá Gemini (miễn phí)<input type="password" id="kG" autocomplete="off" value="${esc(S.opt.gKey||'')}" placeholder="AIza…"></label>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button id="kGTest" class="pri">Kiểm tra khoá</button><span id="kGMsg" class="mute" style="font-size:14px"></span></div>
+  <p class="mute" style="margin:0;font-size:13px">Khoá chỉ lưu trên máy này. Gói miễn phí giới hạn số lượt mỗi phút, mỗi ngày; app tự chờ khi hết lượt trong phút. Google có thể dùng ảnh gửi lên để cải thiện dịch vụ (bài cắt phách không có tên học sinh).</p>
+  <details><summary class="mute" style="font-size:14px;cursor:pointer;min-height:40px;display:flex;align-items:center">Dùng khoá Anthropic (trả phí) thay thế</summary><label class="lbl" style="display:grid;gap:4px">Khoá API Anthropic<input type="password" id="kKey" autocomplete="off" value="${esc(S.opt.apiKey||'')}" placeholder="sk-ant-…"></label></details></div>`}
  <div class="card"><h2 style="font-size:20px">Cài đặt quét</h2>${OPTS.map(([k,t,d])=>`<label class="sw"><span><b>${t}</b><small>${d}</small></span><input type="checkbox" id="o-${k}" ${S.opt[k]?'checked':''}></label>`).join('')}</div>
  <details class="card"><summary style="font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer">Tạo đề từ đáp án có sẵn (dán chữ hoặc ảnh)</summary>
   <textarea id="hdcRaw" rows="4" placeholder="Dán bảng đáp án trắc nghiệm và Đúng/Sai"></textarea>
@@ -399,13 +404,16 @@ function keySum(){const s=setById(S.setId),e=$('#kSum');if(!e)return;const m=tnM
 function keyInput(t){const s=setById(S.setId);if(!t.id)return;
  if(t.id==='kTen')s.ten=t.value;else if(t.id==='kTn'){const v=t.value.toUpperCase().replace(/[^ABCD]/g,'');if(v!==t.value)t.value=v;s.tn.key=v}else if(t.id==='kTnd')s.tn.diem=num(t.value);else if(t.id==='kTl')s.tlMax=num(t.value);
  else if(/^kDs\d$/.test(t.id)){const v=dsKey(t.value);if(v!==t.value)t.value=v;const k=[0,1,2,3].map(i=>dsKey($('#kDs'+i).value));while(k.length&&!k.at(-1))k.pop();s.ds.keys=k}
- else if(t.id.startsWith('o-')){S.opt[t.id.slice(2)]=t.checked}else if(t.id==='kKey'){S.opt.apiKey=t.value.trim()}else return;save();keySum()}
+ else if(t.id.startsWith('o-')){S.opt[t.id.slice(2)]=t.checked}else if(t.id==='kKey'){S.opt.apiKey=t.value.trim()}else if(t.id==='kG'){S.opt.gKey=t.value.trim();gModels=null}else return;save();keySum()}
 $('#view').addEventListener('change',e=>{const t=e.target;if(t.id==='kSet'){S.setId=t.value;save();drawKey()}else if(t.id.startsWith('o-')){keyInput(t)}else if(t.id==='hdcImg'){$('#hdcMsg').textContent=t.files.length?'Đã chọn '+t.files.length+' tệp.':''}});
 function keyClick(b){const s=setById(S.setId);
  if(b.id==='kDup'){const c=structuredClone(s);c.id='s'+uid();c.ten+=' (bản sao)';S.sets.push(c);S.setId=c.id}
  else if(b.id==='kNew'){const c={id:'s'+uid(),khoi:0,ten:'Đề mới',tn:{key:'',diem:0.25},ds:{keys:[],diem:0.25},tlMax:3};S.sets.push(c);S.setId=c.id}
  else if(b.id==='kDel'){if(S.sets.length<2)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Bấm lần nữa';setTimeout(()=>{b.dataset.sure='';b.textContent='Xoá đề'},4000);return}S.sets=S.sets.filter(x=>x!==s);S.setId=S.sets[0].id}
- else if(b.id==='hdcGo'){hdc();return}else return;save();drawKey();draw()}
+ else if(b.id==='hdcGo'){hdc();return}else if(b.id==='kGTest'){testG();return}else return;save();drawKey();draw()}
+async function testG(){const m=$('#kGMsg');if(!S.opt.gKey){m.textContent='Dán khoá trước.';return}m.textContent='Đang kiểm tra…';gModels=null;
+ try{const ms=await geminiModels();const r=await geminiJson('Trả về JSON {"ok":true}',[],'complex');m.textContent=r&&r.ok?`Khoá dùng được. Model: ${ms.slice(0,2).join(', ')}.`:'Khoá trả lời lạ, vẫn thử chấm được.';draw()}
+ catch(e){m.textContent=ERR[e?.code]||'Chưa gọi được Google. Kiểm tra mạng hoặc khoá.'}}
 async function hdc(){const m=$('#hdcMsg'),raw=$('#hdcRaw').value.trim(),fs=[...$('#hdcImg').files];
  if(!hasAI()){m.textContent=ERR.no_ai;return}if(!raw&&!fs.length){m.textContent='Dán đáp án hoặc chọn ảnh trước.';return}
  m.textContent='AI đang đọc đáp án…';
@@ -466,21 +474,44 @@ function merge(a,b,s){const flags=[],cb=o=>[...a.cb,...(b?b.cb:[])].find(c=>c.o.
  const ph=a.ph&&(!b||!b.ph||a.ph===b.ph)?a.ph:'';if(b&&a.ph&&b.ph&&a.ph!==b.ph)flags.push({o:'Số phách',cand:[a.ph,b.ph],ly_do:'Hai lần đọc số phách khác nhau'});
  const bad=[a.q,b?.q].filter(q=>q&&q!=='tốt');return{tn,ds,so_phach:ph,flags,chat_luong:bad[0]||'tốt',khong_thay:a.kt||!!b?.kt}}
 /* ---------- AI: Claude inside the viewer; outside Claude (Safari) the teacher's own Anthropic API key, or send a bundle to the Claude app ---------- */
-const hasAI=()=>!!sample||!!S.opt.apiKey;
+const hasAI=()=>!!sample||!!S.opt.gKey||!!S.opt.apiKey;
 const inClaude=()=>!!window.claude;
-async function blobB64(b){const im=await decode(b);const[w,h]=dimsOf(im),k=Math.min(1,1568/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);im.close?.();
+async function blobB64(b){const im=await decode(b);const[w,h]=dimsOf(im),k=Math.min(1,1600/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);im.close?.();
  const u=c.toDataURL('image/jpeg',.9);freeCanvas(c);return u.slice(u.indexOf(',')+1)}
+const sleep=(ms,signal)=>new Promise((ok,no)=>{const t=setTimeout(ok,ms);signal?.addEventListener('abort',()=>{clearTimeout(t);no({code:'cancelled'})},{once:true})});
+function parseLoose(txt){try{return JSON.parse(txt)}catch(e){const m=String(txt).match(/\{[\s\S]*\}/);if(m)try{return JSON.parse(m[0])}catch(x){}throw{code:'invalid_json'}}}
+/* Google Gemini free tier: no card needed. Find the free Flash models this key can use, newest first; each model has its own per-minute quota */
+let gModels=null;const G='https://generativelanguage.googleapis.com/v1beta/';
+async function geminiModels(){if(gModels)return gModels;const pref=['gemini-3.8-flash','gemini-3.6-flash','gemini-3.5-flash-lite','gemini-3.1-flash-lite'];let found=[];
+ try{const r=await fetch(G+'models?pageSize=200',{headers:{'x-goog-api-key':S.opt.gKey},signal:AbortSignal.timeout?AbortSignal.timeout(20000):undefined});if(r.status===400||r.status===401||r.status===403)throw{code:'bad_gkey'};const d=await r.json();
+  found=(d.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>String(m.name).replace('models/','')).filter(n=>/^gemini-\d+(\.\d+)?-flash(-lite)?$/.test(n))}catch(e){if(e?.code==='bad_gkey')throw e}
+ const ver=n=>parseFloat((n.match(/gemini-([\d.]+)/)||[])[1]||0);found.sort((a,b)=>(/lite/.test(a)-/lite/.test(b))||ver(b)-ver(a));
+ gModels=[...new Set([...found,...pref])];return gModels}
+async function geminiJson(prompt,images,tier,signal){const models=await geminiModels(),parts=[];for(const b of images)parts.push({inline_data:{mime_type:'image/jpeg',data:await blobB64(b)}});parts.push({text:prompt});
+ const body=JSON.stringify({contents:[{role:'user',parts}],generationConfig:{responseMimeType:'application/json'}});
+ let start=tier==='complex'?0:1,waits=0,dead=new Set();
+ for(let attempt=0;attempt<40;attempt++){const live=models.filter(m=>!dead.has(m));if(!live.length)throw{code:'upstream_error'};const m=live[(start+attempt)%live.length];
+  let r;try{r=await fetch(G+'models/'+m+':generateContent',{method:'POST',signal,headers:{'content-type':'application/json','x-goog-api-key':S.opt.gKey},body})}catch(e){if(e?.name==='AbortError')throw{code:'cancelled'};await sleep(3000,signal);continue}
+  if(r.ok){const d=await r.json(),txt=(d.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('');if(!txt){if(d.promptFeedback?.blockReason)throw{code:'refused'};dead.add(m);continue}return parseLoose(txt)}
+  const t=await r.text().catch(()=>'');
+  if(r.status===400&&/API key|API_KEY/i.test(t))throw{code:'bad_gkey'};if(r.status===401||r.status===403){if(/API key|PERMISSION/i.test(t)&&attempt===0&&live.length===models.length)throw{code:'bad_gkey'};dead.add(m);continue}
+  if(r.status===404||r.status===400){dead.add(m);continue}
+  if(r.status===429){if(/per ?day|PerDay|daily/i.test(t)){dead.add(m);if(dead.size>=models.length)throw{code:'g_day'};continue}
+   if((attempt+1)%live.length===0){waits++;if(waits>8)throw{code:'rate_limited'};gWait(true);await sleep(20000,signal);gWait(false)}continue}
+  await sleep(4000,signal)}
+ throw{code:'upstream_error'}}
+function gWait(on){const l=$('#live');if(on)toast('Đang chờ lượt miễn phí của Google (giới hạn mỗi phút), app tự chấm tiếp sau ít giây.','',null,6000)}
 async function aiJson(prompt,{images=[],tier='default',signal}={}){
  if(sample)return sample.json(prompt,{images:images.length?images:undefined,modelTier:tier,signal,cache:false});
+ if(S.opt.gKey)return geminiJson(prompt,images,tier,signal);
  if(!S.opt.apiKey)throw{code:'no_ai'};
  const content=[];for(const b of images)content.push({type:'image',source:{type:'base64',media_type:'image/jpeg',data:await blobB64(b)}});content.push({type:'text',text:prompt});
  let r;try{r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal,headers:{'content-type':'application/json','x-api-key':S.opt.apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
   body:JSON.stringify({model:tier==='complex'?'claude-sonnet-5-5':'claude-haiku-5-5',max_tokens:2000,messages:[{role:'user',content}]})})}catch(e){if(e?.name==='AbortError')throw{code:'cancelled'};throw{code:'upstream_error'}}
  if(!r.ok){const t=await r.text().catch(()=>'');throw{code:r.status===401||r.status===403?'bad_key':r.status===429?'rate_limited':/credit|balance/i.test(t)?'no_credit':'upstream_error'}}
- const d=await r.json(),txt=(d.content||[]).filter(x=>x.type==='text').map(x=>x.text).join('');
- try{return JSON.parse(txt)}catch(e){const m=txt.match(/\{[\s\S]*\}/);if(m)try{return JSON.parse(m[0])}catch(x){}throw{code:'invalid_json'}}}
-const ERR={no_ai:'Ở Safari chưa có AI: dán khoá API trong tab Đáp án, hoặc bấm “Gửi sang app Claude để chấm”.',bad_key:'Khoá API sai hoặc đã bị khoá.',no_credit:'Tài khoản API hết tiền. Nạp thêm trên console.anthropic.com.',not_granted:'Chưa được phép dùng Claude trên trang này.',sampling_disabled:'Tài khoản này chưa dùng được Claude trong ứng dụng.',images_unavailable:'Trình xem này chưa gửi được ảnh cho AI.',rate_limited:'Đã chạm giới hạn sử dụng. Đợi một lúc rồi chấm tiếp.',image_rejected:'Ảnh quá lớn hoặc sai định dạng. Chụp lại.',invalid_json:'AI trả kết quả không đúng dạng. Chấm lại.',refused:'AI không đọc bài này. Kiểm tra lại ảnh.',session_expired:'Phiên đăng nhập đã hết. Đăng nhập lại Claude.'};
-const STOP=['no_ai','bad_key','no_credit','not_granted','sampling_disabled','images_unavailable','rate_limited','session_expired'];
+ const d=await r.json();return parseLoose((d.content||[]).filter(x=>x.type==='text').map(x=>x.text).join(''))}
+const ERR={no_ai:'Ở Safari chưa có AI: dán khoá Gemini miễn phí trong tab Đáp án (hướng dẫn có sẵn ở đó), hoặc bấm “Gửi sang app Claude để chấm”.',bad_gkey:'Khoá Gemini sai. Vào aistudio.google.com/apikey tạo khoá mới rồi dán lại.',g_day:'Hết lượt miễn phí của Google hôm nay. Ngày mai chấm tiếp, hoặc bấm “Gửi sang app Claude để chấm”.',bad_key:'Khoá API sai hoặc đã bị khoá.',no_credit:'Tài khoản API hết tiền. Nạp thêm trên console.anthropic.com.',not_granted:'Chưa được phép dùng Claude trên trang này.',sampling_disabled:'Tài khoản này chưa dùng được Claude trong ứng dụng.',images_unavailable:'Trình xem này chưa gửi được ảnh cho AI.',rate_limited:'Đã chạm giới hạn sử dụng. Đợi một lúc rồi chấm tiếp.',image_rejected:'Ảnh quá lớn hoặc sai định dạng. Chụp lại.',invalid_json:'AI trả kết quả không đúng dạng. Chấm lại.',refused:'AI không đọc bài này. Kiểm tra lại ảnh.',session_expired:'Phiên đăng nhập đã hết. Đăng nhập lại Claude.'};
+const STOP=['no_ai','bad_key','bad_gkey','g_day','no_credit','not_granted','sampling_disabled','images_unavailable','rate_limited','session_expired'];
 const Q=[];let running=false;
 function gradeQueue(list){if(!hasAI()){note(ERR.no_ai);draw();return}
  list.forEach(h=>{if(h.pages.length&&!Q.includes(h)&&h.status!=='dang'){Q.push(h);h.status='chocham'}});draw();scanStatus();pump()}
